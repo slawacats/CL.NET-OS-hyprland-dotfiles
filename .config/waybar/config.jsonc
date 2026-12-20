@@ -46,7 +46,8 @@
       "default": ""
     },
     "workspace-taskbar": {
-      "enable": true
+      "enable": true,
+      "orientation": "vertical"
     }
   },
   // ═══════════════════════════════════════════════════════════
