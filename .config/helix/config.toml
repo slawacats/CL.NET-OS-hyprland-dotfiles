@@ -1,4 +1,7 @@
-theme = "autumn"
+# theme = "autumn"
+# theme = "carbon"
+# theme = "kanagawa-dragon"
+theme = "wolf-alabaster-dark-mono"
 
 [editor.cursor-shape]
 insert = "bar"

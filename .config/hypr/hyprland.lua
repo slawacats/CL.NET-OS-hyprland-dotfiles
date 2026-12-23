@@ -344,15 +344,15 @@ local mainMod = "SUPER"
 
 -- Sets "Windows" key as main modifier
 
-hl.bind(mainMod .. " + " .. "N", hl.dsp.exec_cmd("swaync-client -t"))
+-- hl.bind(mainMod .. " + " .. "N", hl.dsp.exec_cmd("swaync-client -t"))
 
-hl.bind(mainMod .. " + " .. "Shift" .. " + " .. "N", hl.dsp.exec_cmd("swaync-client -d -t"))
+-- hl.bind(mainMod .. " + " .. "Shift" .. " + " .. "N", hl.dsp.exec_cmd("swaync-client -d -t"))
 
 hl.bind(mainMod .. " + " .. "M", hl.dsp.exec_cmd("wlogout"))
 
-hl.bind(mainMod .. " + " .. "W", hl.dsp.exec_cmd("waybar"))
+-- hl.bind(mainMod .. " + " .. "W", hl.dsp.exec_cmd("waybar"))
 
-hl.bind(mainMod .. " + " .. "Shift" .. " + " .. "W", hl.dsp.exec_cmd("pkill waybar"))
+-- hl.bind(mainMod .. " + " .. "Shift" .. " + " .. "W", hl.dsp.exec_cmd("pkill waybar"))
 
 hl.bind(mainMod .. " + " .. "L", hl.dsp.exec_cmd("hyprlock"))
 
@@ -384,7 +384,7 @@ hl.bind(mainMod .. " + " .. "E", hl.dsp.exec_cmd("dolphin"))
 
 hl.bind(mainMod .. " + " .. "V", hl.dsp.window.float())
 
-hl.bind(mainMod .. " + " .. "R", hl.dsp.exec_cmd("wofi --show drun"))
+-- hl.bind(mainMod .. " + " .. "R", hl.dsp.exec_cmd("wofi --show drun"))
 
 hl.bind(mainMod .. " + " .. "P", hl.dsp.window.pseudo())
 
@@ -513,12 +513,25 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 -- source = /home/nd1/.config/hypr/UserScripts/hypr-sink-switcher/audio_sink_keybinds.conf -> requires manual conversion
 -- local audio_sink_keybinds = require("UserScripts.hypr_sink_switcher.audio_sink_keybinds")
 -- TODO: convert /home/nd1/.config/hypr/UserScripts/hypr-sink-switcher/audio_sink_keybinds.conf to .lua and use require()
+hl.bind(mainMod .. " + " .. "bracketleft", hl.dsp.exec_cmd("~/.config/hypr/UserScripts/hypr-sink-switcher/audio_sink_switcher.sh prev"))
+hl.bind(mainMod .. " + " .. "bracketright", hl.dsp.exec_cmd("~/.config/hypr/UserScripts/hypr-sink-switcher/audio_sink_switcher.sh next"))
+-- bind = $mainMod, bracketleft, exec, ~/.config/hypr/UserScripts/hypr-sink-switcher/audio_sink_switcher.sh prev
+-- bind = $mainMod, bracketright, exec, ~/.config/hypr/UserScripts/hypr-sink-switcher/audio_sink_switcher.sh next
+
+local function qs(cmd) return hl.dsp.exec_cmd("qs ipc call " .. cmd) end
+-- local function qs(cmd) return hl.dsp.exec_cmd("nix-shell -p cargo rustc gcc pkg-config fontconfig libpulseaudio libxkbcommon pam --run \"~/.cargo/bin/crabshell ipc call " .. cmd .. "\"") end
+hl.bind(mainMod .. " + N", qs("notifs toggle"))
+hl.bind(mainMod .. " + SHIFT + N", qs("notifs dnd"))
+hl.bind(mainMod .. " + W", qs("bar toggle"))
+hl.bind(mainMod .. " + R", qs("launcher toggle"))
 
 -- Autostart
 hl.on("hyprland.start", function()
     hl.exec_cmd("hyprctl setcursor Adwaita 24")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("swaync")
+    -- hl.exec_cmd("waybar")
+    -- hl.exec_cmd("swaync")
+    hl.exec_cmd("qs")
+    -- hl.exec_cmd("nix-shell -p cargo rustc gcc pkg-config fontconfig libpulseaudio libxkbcommon pam --run \"~/.cargo/bin/crabshell\"")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("ratbagctl")
