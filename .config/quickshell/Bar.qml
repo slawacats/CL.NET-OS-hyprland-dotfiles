@@ -180,7 +180,7 @@ PanelWindow {
         // низ: трей и мониторинг
         ColumnLayout {
             anchors { bottom: parent.bottom; bottomMargin: 6; horizontalCenter: parent.horizontalCenter }
-            spacing: 2
+            spacing: 4
             Repeater {
                 model: SystemTray.items
                 IconImage {
